@@ -52,7 +52,7 @@ const projects={
         "caption": "Gift card checkout form and payment instructions"
       },
       {
-        "src": "mitch-admin.jpg",
+        "src": "mitch-admin-sign-in.png",
         "caption": "Gift card management sign-in"
       }
     ],
