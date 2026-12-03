@@ -2,5 +2,22 @@
   "framework": null,
   "buildCommand": "",
   "installCommand": "",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/apply-:application([a-z0-9-]+)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/apply-:application([a-z0-9-]+)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
 }
