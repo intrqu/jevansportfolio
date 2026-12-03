@@ -97,7 +97,7 @@ const projects={
   }
 };
 // Display each screenshot once: the main image already appears above the gallery.
-Object.values(projects).forEach(project=>{if(project.gallery)project.gallery=project.gallery.filter(item=>item.image!==project.image)});
+Object.values(projects).forEach(project=>{if(project.gallery)project.gallery=project.gallery.filter(item=>(item.src || item.image)!==(project.imageUrl || project.image))});
 const dialog=document.getElementById('project-dialog');let opener;
 const projectSlugs={juniper:'juniper-networks',analytics:'coppertree-analytics',microverse:'croquet-microverse',croquetweb:'croquet-website-redesign',croquetworld:'croquet-world-dashboard',croquetapi:'croquet-api-key-tool',figmaprocess:'figma-design-process',fitnesswatch:'guided-5k-workout',universal:'universal-studios',backroad:'backroad-mapbooks',corridor:'corridor',kyndryl:'kyndryl-website-redesign',greenlight:'greenlight',inkflow:'inkflow',mitch:'mitch-harsch-tattoo'};
 function projectHash(key){return '#project/'+projectSlugs[key]}
