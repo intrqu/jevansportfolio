@@ -18,17 +18,82 @@ const projects={
     "title": "Mitch Harsch Tattoo",
     "subtitle": "A portfolio and gift card storefront for a tattoo artist in East Vancouver.",
     "tags": "CLIENT WORK · WEB DESIGN · FRONTEND",
-    "imageUrl": "https://mitchharschtattoo.com/assets/hero-desktop.jpg",
-    "imageAlt": "Hero artwork from the Mitch Harsch Tattoo website",
+    "imageUrl": "mitch-homepage.jpg",
+    "imageAlt": "Mitch Harsch Tattoo homepage with site navigation and booking and portfolio buttons",
     "context": "Mitch needed a website where people could browse his horror and black-and-grey work, find available flash, and learn how to book. He also wanted to sell gift cards through Interac e-Transfer.",
-    "contribution": "I designed and built the responsive site, including the tattoo gallery, flash page, newsletter signup, and a custom gift card workflow. Customers place an order and pay by e-Transfer. Mitch can confirm payment, issue the certificate by email, and record partial redemptions in an admin dashboard.",
+    "contribution": "I designed and built the site from the homepage through the tattoo gallery, flash, booking inquiries, and newsletter signup. I also built the gift card checkout, the API and database behind it, and the admin tools Mitch uses to issue and redeem certificates.",
     "focus": [
-      "Responsive portfolio and flash gallery with a clear path to booking",
-      "Gift card ordering, certificate delivery, and balance tracking",
-      "Local search optimization for an East Vancouver tattoo business"
+      "Responsive site design and local search optimization",
+      "Customer checkout and digital gift certificates using Interac e-Transfer",
+      "Cloudflare Worker and D1, Firebase Authentication, Turnstile, and Resend"
     ],
     "live": "https://mitchharschtattoo.com/",
-    "liveLabel": "Visit the live website ↗"
+    "liveLabel": "Visit the live website ↗",
+    "galleryTitle": "Screens from the live site",
+    "gallery": [
+      {
+        "src": "mitch-portfolio.jpg",
+        "caption": "Tattoo portfolio gallery"
+      },
+      {
+        "src": "mitch-flash.jpg",
+        "caption": "Available flash and booking link"
+      },
+      {
+        "src": "mitch-booking.jpg",
+        "caption": "Booking inquiry and newsletter signup"
+      },
+      {
+        "src": "mitch-gift-cards.jpg",
+        "caption": "Gift certificate page"
+      },
+      {
+        "src": "mitch-gift-form.jpg",
+        "caption": "Gift card checkout form and payment instructions"
+      },
+      {
+        "src": "mitch-admin.jpg",
+        "caption": "Gift card management sign-in"
+      }
+    ],
+    "fullPage": "mitch-full-homepage.jpg",
+    "technicalSections": [
+      {
+        "title": "From checkout to redemption",
+        "steps": [
+          "Choose a preset or custom amount and enter the purchaser and recipient details. The checkout sends the order to a Cloudflare Worker, which verifies Turnstile and records the order in D1 as pending payment.",
+          "Pay by Interac e-Transfer. The buyer can report that they sent the transfer. Mitch verifies receipt before marking the order paid and issuing the digital certificate.",
+          "Resend delivers payment instructions, admin alerts, and the digital certificate. The admin interface surfaces delivery status and supports resending when needed.",
+          "Mitch signs in with Firebase Authentication to review orders, issue certificates, and record full or partial redemptions. Each redemption updates the remaining balance and leaves a transaction record."
+        ]
+      },
+      {
+        "title": "How I modeled the database",
+        "rows": [
+          [
+            "Orders",
+            "Purchase amount, payment and certificate status, and the link to issuance and email delivery."
+          ],
+          [
+            "Certificates",
+            "One certificate per order, with a hashed certificate code, available balance, and redemption status."
+          ],
+          [
+            "Redemptions",
+            "A transaction history linked to each certificate, with the amount used and the balance after the transaction."
+          ],
+          [
+            "Email deliveries",
+            "Delivery attempts linked to an order, including the message type, provider ID, and delivery status."
+          ]
+        ],
+        "note": "I stored monetary amounts as integer cents. The holiday promotion tracked bonus credit separately so the e-Transfer amount stayed at the purchase price while the certificate included the extra value."
+      },
+      {
+        "title": "Testing the full flow",
+        "note": "I tested the purchase, certificate issuance, and partial redemption in staging with a $50 order. A $10 redemption left $40 available on the same certificate. The admin screenshot shows the sign-in screen. The walkthrough describes the authenticated dashboard."
+      }
+    ]
   }
 };
 // Display each screenshot once: the main image already appears above the gallery.
@@ -37,7 +102,17 @@ const dialog=document.getElementById('project-dialog');let opener;
 const projectSlugs={juniper:'juniper-networks',analytics:'coppertree-analytics',microverse:'croquet-microverse',croquetweb:'croquet-website-redesign',croquetworld:'croquet-world-dashboard',croquetapi:'croquet-api-key-tool',figmaprocess:'figma-design-process',fitnesswatch:'guided-5k-workout',universal:'universal-studios',backroad:'backroad-mapbooks',corridor:'corridor',kyndryl:'kyndryl-website-redesign',greenlight:'greenlight',inkflow:'inkflow',mitch:'mitch-harsch-tattoo'};
 function projectHash(key){return '#project/'+projectSlugs[key]}
 
-function openProject(key,button,syncUrl=true){const p=projects[key];if(!p)return;opener=button;if(syncUrl&&location.hash!==projectHash(key))history.pushState(null,'',projectHash(key));document.getElementById('project-content').innerHTML=`<div class="case-heading"><p class="eyebrow">${p.tags}</p><h2 id="dialog-title">${p.title}</h2><p class="case-subtitle">${p.subtitle}</p></div>${p.image || p.imageUrl?`<div class="case-image"><img src="${p.imageUrl || `assets/${p.image}`}" alt="${p.imageAlt || `${p.title} project interface`}"></div>`:'<div class="case-inkflow">inkflow®<small>TATTOO STUDIO APP · IN DEVELOPMENT</small></div>'}${p.context?`<div class="case-body"><section><span class="eyebrow">THE CONTEXT</span><p>${p.context}</p></section><section><span class="eyebrow">${['inkflow','croquetapi','croquetworld','greenlight'].includes(key)?'THE INTERFACE':'MY CONTRIBUTION'}</span><p>${p.contribution}</p></section><section><span class="eyebrow">PROJECT FOCUS</span><ul>${p.focus.map(f=>`<li>${f}</li>`).join('')}</ul></section></div>`:''}${p.gallery?`<section class="case-gallery"><h3>${p.galleryTitle || 'Inside the Microverse'}</h3><div>${p.gallery.map(g=>`<figure class="${g.mobile ? 'mobile-screenshot' : ''}"><a href="assets/${g.image}" target="_blank" rel="noopener" aria-label="Open full-size screenshot: ${g.caption}"><img src="assets/${g.image}" alt="${g.caption}" loading="lazy"></a><figcaption>${g.caption}<span>Open full size</span></figcaption></figure>`).join('')}</div></section>`:''}${p.live?`<a class="case-code live-demo" href="${p.live}" target="_blank" rel="noopener">${p.liveLabel || "Try the live app"}</a>`:''}${p.github?`<a class="case-code" href="${p.github}" target="_blank" rel="noopener">Explore the code on GitHub</a>`:''}<div class="case-footer"><button type="button" data-copy-project="${key}">Copy project link</button><button type="button" data-next="${Object.keys(projects)[(Object.keys(projects).indexOf(key)+1)%Object.keys(projects).length]}">Next project</button><button type="button" data-close>Back to selected work</button></div>`;if(!dialog.open){dialog.showModal();document.body.classList.add('dialog-open')}dialog.scrollTop=0;}
+function renderTechnicalSections(sections) {
+  return `<div class="case-technical">${sections.map(section => `
+    <section>
+      <h3>${section.title}</h3>
+      ${section.steps ? `<ol>${section.steps.map(step => `<li>${step}</li>`).join('')}</ol>` : ''}
+      ${section.rows ? `<dl>${section.rows.map(([label, detail]) => `<div><dt>${label}</dt><dd>${detail}</dd></div>`).join('')}</dl>` : ''}
+      ${section.note ? `<p>${section.note}</p>` : ''}
+    </section>`).join('')}</div>`;
+}
+
+function openProject(key,button,syncUrl=true){const p=projects[key];if(!p)return;opener=button;if(syncUrl&&location.hash!==projectHash(key))history.pushState(null,'',projectHash(key));document.getElementById('project-content').innerHTML=`<div class="case-heading"><p class="eyebrow">${p.tags}</p><h2 id="dialog-title">${p.title}</h2><p class="case-subtitle">${p.subtitle}</p></div>${p.image || p.imageUrl?`<div class="case-image"><img src="${p.imageUrl || `assets/${p.image}`}" alt="${p.imageAlt || `${p.title} project interface`}"></div>`:'<div class="case-inkflow">inkflow®<small>TATTOO STUDIO APP · IN DEVELOPMENT</small></div>'}${p.context?`<div class="case-body"><section><span class="eyebrow">THE CONTEXT</span><p>${p.context}</p></section><section><span class="eyebrow">${['inkflow','croquetapi','croquetworld','greenlight'].includes(key)?'THE INTERFACE':'MY CONTRIBUTION'}</span><p>${p.contribution}</p></section><section><span class="eyebrow">PROJECT FOCUS</span><ul>${p.focus.map(f=>`<li>${f}</li>`).join('')}</ul></section></div>`:''}${p.fullPage?`<p class="case-full-page"><a href="${p.fullPage}" target="_blank" rel="noopener">Open the full homepage screenshot ↗</a></p>`:'' }${p.technicalSections?renderTechnicalSections(p.technicalSections):''}${p.gallery?`<section class="case-gallery"><h3>${p.galleryTitle || 'Inside the Microverse'}</h3><div>${p.gallery.map(g=>`<figure class="${g.mobile ? 'mobile-screenshot' : ''}"><a href="${g.src || `assets/${g.image}`}" target="_blank" rel="noopener" aria-label="Open full-size screenshot: ${g.caption}"><img src="${g.src || `assets/${g.image}`}" alt="${g.caption}" loading="lazy"></a><figcaption>${g.caption}<span>Open full size</span></figcaption></figure>`).join('')}</div></section>`:''}${p.live?`<a class="case-code live-demo" href="${p.live}" target="_blank" rel="noopener">${p.liveLabel || "Try the live app"}</a>`:''}${p.github?`<a class="case-code" href="${p.github}" target="_blank" rel="noopener">Explore the code on GitHub</a>`:''}<div class="case-footer"><button type="button" data-copy-project="${key}">Copy project link</button><button type="button" data-next="${Object.keys(projects)[(Object.keys(projects).indexOf(key)+1)%Object.keys(projects).length]}">Next project</button><button type="button" data-close>Back to selected work</button></div>`;if(!dialog.open){dialog.showModal();document.body.classList.add('dialog-open')}dialog.scrollTop=0;}
 document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',()=>openProject(b.dataset.project,b)));
 function closeProject(syncUrl=true){if(syncUrl&&location.hash.startsWith('#project/'))history.replaceState(null,'','#work');dialog.close();document.body.classList.remove('dialog-open');opener?.focus()}
 document.getElementById('close-project').addEventListener('click',closeProject);

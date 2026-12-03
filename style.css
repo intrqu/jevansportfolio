@@ -25,3 +25,15 @@ button{font:inherit;color:inherit;cursor:pointer}button.project-image,button.ink
 
 /* Mobile portrait remains in normal flow, including its full caption. */
 @media(max-width:800px){.about-grid{row-gap:40px;column-gap:0}.about-grid figure{transform:none;width:min(100%,300px);margin:0 auto;min-width:0}.about-grid figcaption{overflow-wrap:anywhere}.skills-section{margin-top:64px}.case-gallery figcaption{flex-wrap:wrap}.case-footer{flex-wrap:wrap}dialog{max-width:94vw}.case-heading h2{overflow-wrap:anywhere}}
+
+.case-full-page{margin:0;padding:0 5% 30px}
+.case-full-page a{color:var(--lime);text-underline-offset:.22em}
+.case-technical{padding:0 5% 45px;display:grid;gap:32px}
+.case-technical section{border-top:1px solid #ffffff26;padding-top:25px}
+.case-technical h3{font-size:clamp(23px,4vw,32px);margin:0 0 18px}
+.case-technical p,.case-technical li,.case-technical dd{color:var(--muted);line-height:1.65}
+.case-technical ol{padding-left:1.35rem;display:grid;gap:.7rem}
+.case-technical dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:0 0 18px}
+.case-technical dl div{padding:16px;background:#ffffff08;border:1px solid #ffffff26}
+.case-technical dt{font-weight:700;margin-bottom:6px}
+.case-technical dd{margin:0}
